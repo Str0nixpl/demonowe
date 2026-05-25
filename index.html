@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1628">
+<meta name="description" content="BusBros to lokalna firma usługowa z Barlinka. Profesjonalne mycie ciśnieniowe, przeprowadzki, transport i utylizacja. Barlinek, Gorzów, Stargard i okolice. Zadzwoń po darmową wycenę!">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://busbros.pl/">
+<title>BusBros – Przeprowadzki, Transport & Mycie Ciśnieniowe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#0a1628;
+--navy-mid:#112240;
+--navy-light:#1d3461;
+--yellow:#F6E207;
+--yellow-bright:#fff35c;
+--yellow-pale:#fffde0;
+--white:#ffffff;
+--off-white:#f7f8fa;
+--gray-light:#e8edf5;
+--gray-mid:#8a9ab5;
+--gray-text:#3d4f6b;
+--blue-wash:#e8f0fe;
+--radius:4px;
+--tr:0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+--sh-y:rgba(246,226,7,0.25);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Barlow',sans-serif;background:var(--white);color:var(--gray-text);overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.03em;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;}
+
+.nav{position:fixed;top:0;left:0;width:100%;z-index:900;padding:0 2rem;transition:background var(--tr),box-shadow var(--tr);}
+.nav.scrolled{background:rgba(10,22,40,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 30px rgba(0,0,0,0.3);}
+.nav-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px;}
+.nav-logo{height:46px;width:auto;object-fit:contain;transition:transform var(--tr);}
+.nav-logo:hover{transform:scale(1.04);}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.75);position:relative;padding-bottom:3px;transition:color var(--tr);}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--yellow);transition:width var(--tr);}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:var(--yellow);color:var(--navy) !important;padding:0.55rem 1.4rem;border-radius:var(--radius);font-weight:800 !important;box-shadow:0 4px 16px var(--sh-y);transition:all var(--tr) !important;}
+.nav-cta::after{display:none !important;}
+.nav-cta:hover{background:var(--yellow-bright) !important;transform:translateY(-2px) !important;box-shadow:0 8px 24px var(--sh-y) !important;}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:5px;background:transparent;border:none;}
+.hamburger span{display:block;width:26px;height:2px;background:var(--white);border-radius:2px;transition:all 0.35s ease;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{position:fixed;inset:0;background:rgba(10,22,40,0.99);z-index:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(100%);transition:transform 0.55s cubic-bezier(0.16,1,0.3,1);}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);transition:color var(--tr);}
+.mobile-menu a:hover{color:var(--yellow);}
+.mobile-menu .nav-cta{padding:0.85rem 2.5rem;font-size:1rem;border-radius:var(--radius);}
+
+.sticky-cta{position:fixed;bottom:1.4rem;right:1.4rem;z-index:850;display:flex;flex-direction:column;gap:0.6rem;opacity:0;transform:translateY(20px);transition:opacity 0.4s ease,transform 0.4s ease;pointer-events:none;}
+.sticky-cta.visible{opacity:1;transform:translateY(0);pointer-events:all;}
+.sticky-btn{display:flex;align-items:center;gap:0.55rem;padding:0.75rem 1.2rem;border-radius:50px;font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;box-shadow:0 8px 28px rgba(0,0,0,0.3);transition:all var(--tr);white-space:nowrap;}
+.sticky-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.sticky-phone{background:var(--yellow);color:var(--navy);}
+.sticky-phone:hover{background:var(--yellow-bright);transform:translateY(-3px);box-shadow:0 12px 36px var(--sh-y);}
+.sticky-mail{background:var(--navy);color:var(--white);border:1px solid rgba(255,255,255,0.15);}
+.sticky-mail:hover{background:var(--navy-light);transform:translateY(-3px);}
+@media(max-width:600px){
+.sticky-cta{bottom:1rem;right:1rem;flex-direction:row;}
+.sticky-btn .btn-text{display:none;}
+.sticky-btn{padding:0.85rem;border-radius:50%;}
+.sticky-btn svg{width:20px;height:20px;}
+}
+
+.hero{position:relative;min-height:100svh;width:100%;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('tlo.jpg');background-size:cover;background-position:center 40%;animation:heroZoom 14s ease-out forwards;}
+@keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(110deg,rgba(10,22,40,0.94) 0%,rgba(10,22,40,0.78) 50%,rgba(10,22,40,0.4) 100%);}
+.hero-stripe{position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--yellow),var(--yellow-bright));}
+.hero-inner{position:relative;z-index:2;max-width:1300px;margin:0 auto;padding:9rem 2rem 6rem;width:100%;}
+.hero-tag{display:inline-flex;align-items:center;gap:0.7rem;background:rgba(246,226,7,0.1);border:1px solid rgba(246,226,7,0.2);color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;padding:0.45rem 1.1rem;border-radius:2px;margin-bottom:1.5rem;animation:fadeUp 1s 0.2s both;}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.65);}}
+.hero-headline{font-size:clamp(2.8rem,7vw,6.5rem);font-weight:900;line-height:0.95;color:var(--white);margin-bottom:1.2rem;animation:fadeUp 1s 0.4s both;}
+.hero-headline em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:3px var(--yellow);}
+.hero-tagline{font-size:clamp(0.95rem,2.2vw,1.1rem);font-weight:300;line-height:1.7;color:rgba(255,255,255,0.78);max-width:680px;margin-bottom:0.9rem;animation:fadeUp 1s 0.55s both;}
+.hero-area{display:inline-flex;align-items:center;gap:0.5rem;color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2.4rem;animation:fadeUp 1s 0.65s both;}
+.hero-area svg{width:16px;height:16px;fill:none;stroke:var(--yellow);stroke-width:2;flex-shrink:0;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 1s 0.8s both;}
+.btn-primary{display:inline-flex;align-items:center;gap:0.6rem;background:var(--yellow);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:0.84rem;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;padding:1rem 2.2rem;border-radius:var(--radius);box-shadow:0 8px 28px var(--sh-y);transition:all var(--tr);position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--yellow-bright);transform:translateX(-101%);transition:transform var(--tr);}
+.btn-primary span,.btn-primary svg{position:relative;z-index:1;}
+.btn-primary:hover::before{transform:translateX(0);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px var(--sh-y);}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.6rem;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:0.84rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:1rem 2.2rem;border-radius:var(--radius);border:2px solid rgba(255,255,255,0.3);transition:all var(--tr);}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,0.08);transform:translateY(-2px);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem;animation:fadeUp 1.2s 1.2s both;}
+.hero-scroll span{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,rgba(246,226,7,0.6),transparent);animation:scrollDrop 2.2s ease-in-out infinite;}
+@keyframes scrollDrop{0%,100%{transform:scaleY(1);opacity:0.5;}50%{transform:scaleY(1.35);opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:translateY(0);}}
+
+.reviews-band{background:var(--white);padding:5rem 2rem;border-top:1px solid var(--gray-light);}
+.reviews-inner{max-width:1300px;margin:0 auto;}
+.reviews-head{text-align:center;margin-bottom:3rem;}
+.google-badge{display:inline-flex;align-items:center;gap:0.8rem;background:var(--off-white);border:1px solid var(--gray-light);border-radius:40px;padding:0.5rem 1.2rem 0.5rem 0.7rem;margin-bottom:1.2rem;}
+.google-logo{width:28px;height:28px;flex-shrink:0;}
+.google-badge-txt{font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);}
+.google-avg{display:flex;align-items:center;gap:0.6rem;justify-content:center;margin-bottom:0.5rem;}
+.google-avg-num{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:900;color:var(--navy);line-height:1;}
+.stars-row{display:flex;gap:3px;}
+.star{color:#F4B400;font-size:1.1rem;}
+.google-avg-count{font-size:0.8rem;color:var(--gray-mid);}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(5, 1fr);gap:1rem;}
+.review-card{background:var(--off-white);border:1px solid var(--gray-light);border-radius:8px;padding:1.1rem;transition:transform var(--tr),box-shadow var(--tr);position:relative;}
+.review-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(10,22,40,0.08);}
+.review-card::before{content:'"';font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;color:rgba(246,226,7,0.12);position:absolute;top:-0.6rem;left:0.8rem;line-height:1;pointer-events:none;}
+.review-meta{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;}
+.review-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy-light),var(--yellow));display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:900;color:var(--navy);flex-shrink:0;}
+.review-name{font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.03em;}
+.review-date{font-size:0.65rem;color:var(--gray-mid);}
+.review-stars{display:flex;gap:2px;margin-bottom:0.6rem;}
+.review-stars span{color:#F4B400;font-size:0.8rem;}
+.review-text{font-size:0.75rem;line-height:1.6;color:var(--gray-text);font-style:italic;}
+.review-source{display:flex;align-items:center;gap:0.4rem;margin-top:0.8rem;}
+.review-source svg{width:12px;height:12px;flex-shrink:0;}
+.review-source span{font-size:0.6rem;color:var(--gray-mid);font-weight:500;}
+
+.stats-band{background:var(--navy);padding:2.5rem 2rem;position:relative;overflow:hidden;}
+.stats-band::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--yellow),var(--yellow-bright));}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.stat-item{text-align:center;padding:1rem;border-right:1px solid rgba(255,255,255,0.07);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;color:var(--yellow);line-height:1;display:block;}
+.stat-label{font-size:0.7rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:0.4rem;display:block;}
+
+.divisions{padding:6rem 2rem;background:var(--off-white);}
+.divisions-inner{max-width:1300px;margin:0 auto;}
+.divisions-intro{text-align:center;margin-bottom:4rem;}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:800;letter-spacing:0.3em;text-transform:uppercase;color:var(--yellow);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.7rem;}
+.section-label::before{content:'';display:block;width:1.8rem;height:3px;background:var(--yellow);border-radius:2px;}
+.section-title{font-size:clamp(2rem,5vw,3.8rem);font-weight:900;color:var(--navy);line-height:0.95;}
+.section-title em{font-style:normal;color:var(--yellow);}
+.division-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.division-block{border-radius:8px;overflow:hidden;position:relative;display:flex;flex-direction:column;}
+.division-header{padding:2.4rem 2.4rem 1.8rem;position:relative;z-index:1;}
+.division-block.wash .division-header{background:var(--navy);}
+.division-block.bus .division-header{background:var(--navy-mid);}
+.division-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(246,226,7,0.15);border:1px solid rgba(246,226,7,0.25);color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:2px;margin-bottom:1rem;}
+.division-heading{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--white);line-height:1;margin-bottom:0.8rem;}
+.division-desc{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:1.5rem;}
+.division-services{display:flex;flex-direction:column;gap:0;background:var(--white);}
+
+.division-service-item{display:flex;align-items:center;gap:0.8rem;padding:1rem 2.4rem;background:var(--white);border-top:1px solid var(--gray-light);transition:background var(--tr),padding-left var(--tr);}
+.division-service-item:hover{background:var(--yellow-pale);padding-left:3rem;}
+.division-service-item img{width:64px;height:50px;object-fit:cover;border-radius:4px;flex-shrink:0;background:var(--gray-light);}
+.div-svc-text{flex:1;}
+.div-svc-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;}
+.div-svc-desc{font-size:0.78rem;color:var(--gray-text);margin-top:0.15rem;}
+.div-svc-arr{width:20px;height:2px;background:var(--yellow);position:relative;flex-shrink:0;transition:width var(--tr);}
+.div-svc-arr::after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border-right:2px solid var(--yellow);border-top:2px solid var(--yellow);transform:rotate(45deg);}
+.division-service-item:hover .div-svc-arr{width:30px;}
+
+.division-footer{padding:1.6rem 2.4rem;background:rgba(0,0,0,0.05);display:flex;gap:0.8rem;flex-wrap:wrap;border-top:1px solid var(--gray-light);}
+
+.before-after{padding:6rem 2rem;background:var(--navy);overflow:hidden;}
+.ba-inner{max-width:1300px;margin:0 auto;}
+.ba-header{text-align:center;margin-bottom:3.5rem;}
+.ba-header .section-label{justify-content:center;}
+.ba-header .section-title{color:var(--white);}
+.ba-slider-wrap{position:relative;max-width:900px;margin:0 auto;}
+.ba-slide{display:none;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.5);}
+.ba-slide.active{display:block;}
+.ba-compare{position:relative;width:100%;user-select:none;-webkit-user-select:none;border-radius:10px;overflow:hidden;}
+.ba-img-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.ba-img-after{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.ba-img-before-wrap{position:absolute;inset:0;overflow:hidden;transition:none;}
+.ba-img-before{width:100%;height:100%;object-fit:cover;object-position:center;display:block;position:absolute;inset:0;}
+.ba-handle{position:absolute;top:0;bottom:0;width:4px;background:var(--yellow);cursor:ew-resize;transform:translateX(-50%);z-index:10;left:50%;}
+.ba-handle-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.4);}
+.ba-handle-circle svg{width:20px;height:20px;fill:var(--navy);}
+.ba-label{position:absolute;top:1rem;font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:2px;}
+.ba-label-before{left:1rem;background:rgba(10,22,40,0.85);color:var(--white);}
+.ba-label-after{right:1rem;background:var(--yellow);color:var(--navy);}
+.ba-dots{display:flex;gap:0.6rem;justify-content:center;margin-top:1.5rem;}
+.ba-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);transition:background var(--tr),transform var(--tr);cursor:pointer;}
+.ba-dot.active{background:var(--yellow);transform:scale(1.3);}
+.ba-nav{display:flex;gap:0.8rem;justify-content:center;margin-top:1rem;}
+.ba-nav-btn{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,0.15);background:none;color:var(--white);display:flex;align-items:center;justify-content:center;transition:all var(--tr);}
+.ba-nav-btn:hover{border-color:var(--yellow);background:rgba(246,226,7,0.1);}
+.ba-nav-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;}
+
+.why{padding:6rem 2rem;background:var(--white);}
+.why-inner{max-width:1300px;margin:0 auto;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.why-visual{position:relative;}
+.why-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,0.18);display:block;}
+.why-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--yellow);border-radius:6px;padding:1.4rem 1.8rem;text-align:center;box-shadow:0 12px 36px var(--sh-y);}
+.why-badge-num{font-family:'Barlow Condensed',sans-serif;font-size:2.8rem;font-weight:900;color:var(--navy);line-height:1;display:block;}
+.why-badge-txt{font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(10,22,40,0.75);margin-top:0.3rem;display:block;}
+.why-content{display:flex;flex-direction:column;gap:1.8rem;}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:1rem;}
+.why-item{display:flex;align-items:flex-start;gap:1.2rem;padding:1.3rem;background:var(--off-white);border:1px solid var(--gray-light);border-radius:4px;transition:background var(--tr),border-color var(--tr),transform var(--tr);}
+.why-item:hover{background:var(--yellow-pale);border-color:rgba(246,226,7,0.4);transform:translateX(4px);}
+.why-dot{width:10px;height:10px;border-radius:50%;background:var(--yellow);flex-shrink:0;margin-top:0.35rem;box-shadow:0 0 10px rgba(246,226,7,0.5);}
+.why-title{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;}
+.why-desc{font-size:0.82rem;color:var(--gray-mid);line-height:1.6;margin-top:0.15rem;}
+
+.contact-section{background:var(--navy);padding:6rem 2rem;position:relative;overflow:hidden;}
+.contact-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+.contact-inner{max-width:1000px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+.contact-left{display:flex;flex-direction:column;gap:2rem;}
+.contact-left .section-title{color:var(--white);}
+.contact-left .section-desc{font-size:0.93rem;color:rgba(255,255,255,0.5);line-height:1.8;max-width:360px;}
+.contact-items{display:flex;flex-direction:column;gap:1rem;}
+.contact-item{display:flex;align-items:center;gap:1.2rem;padding:1.1rem 1.3rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:4px;transition:all var(--tr);}
+.contact-item:hover{background:rgba(246,226,7,0.07);border-color:rgba(246,226,7,0.2);transform:translateX(4px);}
+.contact-icon{width:42px;height:42px;border-radius:50%;background:rgba(246,226,7,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-icon svg{fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;}
+.contact-label{font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.1rem;}
+.contact-value{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);letter-spacing:0.02em;}
+.social-links{display:flex;gap:0.8rem;margin-top:0.5rem;}
+.social-btn{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;transition:all var(--tr);}
+.social-btn:hover{background:var(--yellow);border-color:var(--yellow);transform:translateY(-4px);box-shadow:0 10px 20px var(--sh-y);}
+.social-btn:hover svg{stroke:var(--navy);}
+.social-btn svg{width:18px;height:18px;fill:none;stroke:var(--white);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.contact-form{background:var(--white);border-radius:8px;padding:2.6rem;box-shadow:0 30px 80px rgba(0,0,0,0.3);}
+.form-title{font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:1.6rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:0.45rem;margin-bottom:0.9rem;}
+.form-label{font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-mid);}
+.form-input,.form-textarea,.form-select{width:100%;padding:0.82rem 1rem;background:var(--off-white);border:1.5px solid var(--gray-light);border-radius:var(--radius);font-family:'Barlow',sans-serif;font-size:0.88rem;color:var(--navy);transition:border-color var(--tr),box-shadow var(--tr);appearance:none;-webkit-appearance:none;outline:none;}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--gray-mid);}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(246,226,7,0.08);background:var(--white);}
+.form-textarea{resize:vertical;min-height:105px;}
+.form-submit{width:100%;padding:1.05rem;background:var(--yellow);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:0.88rem;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;border:none;border-radius:var(--radius);cursor:pointer;box-shadow:0 8px 24px var(--sh-y);transition:all var(--tr);position:relative;overflow:hidden;margin-top:0.4rem;}
+.form-submit::before{content:'';position:absolute;inset:0;background:var(--yellow-bright);transform:translateX(-101%);transition:transform var(--tr);}
+.form-submit span{position:relative;z-index:1;}
+.form-submit:hover::before{transform:translateX(0);}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 14px 36px var(--sh-y);}
+
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.06);padding:2rem;}
+.footer-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{height:30px;opacity:0.5;transition:opacity var(--tr);}
+.footer-logo:hover{opacity:1;}
+.footer-links{display:flex;gap:1.8rem;flex-wrap:wrap;}
+.footer-links a{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.35);transition:color var(--tr);}
+.footer-links a:hover{color:var(--yellow);}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.22);font-weight:300;}
+.footer-copy a{color:var(--yellow);opacity:0.65;transition:opacity var(--tr);}
+.footer-copy a:hover{opacity:1;}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.85s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);}
+.reveal.active{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.85s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);}
+.reveal-left.active{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.85s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);}
+.reveal-right.active{opacity:1;transform:translateX(0);}
+
+@media(max-width:1024px){
+.why-grid{grid-template-columns:1fr;gap:3rem;}
+.why-visual{max-width:480px;}
+.why-badge{bottom:-1rem;right:-0.5rem;}
+.contact-inner{grid-template-columns:1fr;gap:3rem;}
+.contact-left .section-desc{max-width:100%;}
+.reviews-grid{grid-template-columns:repeat(3, 1fr);}
+}
+
+@media(max-width:768px){
+body, p, h1, h2, h3, h4, span, a, label, input, textarea, select, .section-label, .hero-tag, .hero-area { text-align: center !important; }
+.hero-tag, .section-label, .why-badge, .stars-row, .google-avg { justify-content: center !important; }
+.why-item, .review-meta, .contact-item, .division-service-item { flex-direction: column !important; align-items: center !important; text-align: center !important; }
+.why-dot, .contact-icon, .review-avatar, .division-service-item img { margin: 0 0 1rem 0 !important; }
+.why-content, .form-group, .contact-items, .social-links, .hero-actions, .div-svc-text { align-items: center !important; justify-content: center !important; }
+.div-svc-arr { margin-top: 1rem !important; }
+.nav-inner { flex-direction: row !important; justify-content: space-between !important; }
+.nav-logo { margin: 0 !important; }
+
+.nav-links{display:none !important;}
+.hamburger{display:flex !important;}
+.nav{padding:0 1.5rem;}
+.hero-inner{padding:5.5rem 1.5rem 5rem;}
+.hero-headline em{-webkit-text-stroke:2px var(--yellow);}
+.division-wrap{grid-template-columns:1fr;}
+.stats-inner{grid-template-columns:repeat(2,1fr);}
+.stat-item:nth-child(2){border-right:none;}
+.form-row{grid-template-columns:1fr;}
+.contact-form{padding:1.8rem 1.4rem;}
+.reviews-grid{grid-template-columns:1fr;}
+.hero-scroll{display:none;}
+footer{padding:1.5rem 1rem;}
+.footer-inner{flex-direction:column;align-items:center;text-align:center;}
+.footer-links{justify-content:center;}
+.division-footer{flex-direction:column;}
+.why-visual{max-width:100%;}
+}
+
+@media(max-width:480px){
+.hero-actions{flex-direction:column;}
+.btn-primary,.btn-ghost{justify-content:center;}
+.ba-slider-wrap{border-radius:6px;}
+.divisions{padding:4rem 1.5rem;}
+.before-after{padding:4rem 1.5rem;}
+.why{padding:4rem 1.5rem;}
+.contact-section{padding:4rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="sticky-cta" id="stickyCta">
+<a href="tel:+48577299970" class="sticky-btn sticky-phone">
+<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.22 19.79 19.79 0 01.06 2.54 2 2 0 012.04.54h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.4a16 16 0 006.72 6.72l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+<span class="btn-text">Zadzwoń</span>
+</a>
+<a href="mailto:busbros.bk@gmail.com" class="sticky-btn sticky-mail">
+<svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+<span class="btn-text">Napisz</span>
+</a>
+</div>
+
+<nav class="nav" id="mainNav">
+<div class="nav-inner">
+<a href="#hero" aria-label="BusBros - strona główna">
+<img src="logo.png" alt="BusBros" class="nav-logo" onerror="this.style.display='none'">
+</a>
+<div class="nav-links">
+<a href="#uslugi">Usługi</a>
+<a href="#realizacje">Realizacje</a>
+<a href="#dlaczego-my">O nas</a>
+<a href="#opinie">Opinie</a>
+<a href="#kontakt" class="nav-cta">Bezpłatna wycena</a>
+</div>
+<button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobilne">
+<a href="#uslugi" class="mobile-link">Usługi</a>
+<a href="#realizacje" class="mobile-link">Realizacje</a>
+<a href="#dlaczego-my" class="mobile-link">O nas</a>
+<a href="#opinie" class="mobile-link">Opinie</a>
+<a href="#kontakt" class="nav-cta mobile-link">Bezpłatna wycena</a>
+</nav>
+
+<section class="hero" id="hero">
+<div class="hero-bg"></div>
+<div class="hero-overlay"></div>
+<div class="hero-stripe"></div>
+<div class="hero-inner">
+<div class="hero-tag"><div class="hero-dot"></div>Szybko, terminowo, bez stresu</div>
+<h1 class="hero-headline">Twój dom i firma<br><em>w dobrych rękach.</em></h1>
+<p class="hero-tagline">Jesteśmy lokalną firmą usługową. Specjalizujemy się w profesjonalnym myciu ciśnieniowym (kostka, elewacje, dachy) oraz kompleksowych usługach busowych (przeprowadzki, transport, utylizacja).</p>
+<div class="hero-area">
+<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+Barlinek, Gorzów, Stargard, Dębno, Choszczno (+100 km)
+</div>
+<div class="hero-actions">
+<a href="tel:+48577299970" class="btn-primary">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.22 19.79 19.79 0 01.06 2.54 2 2 0 012.04.54h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.4a16 16 0 006.72 6.72l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+<span>Darmowa wycena</span>
+</a>
+<a href="#kontakt" class="btn-ghost">
+<span>Zostaw wiadomość</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</a>
+</div>
+</div>
+<div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<section class="reviews-band" id="opinie">
+<div class="reviews-inner">
+<div class="reviews-head reveal">
+<div class="google-badge">
+<svg class="google-logo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34A21.991 21.991 0 002 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+<span class="google-badge-txt">Opinie Google</span>
+</div>
+<div class="google-avg">
+<span class="google-avg-num">5.0</span>
+<div class="stars-row"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+<span class="google-avg-count">(100% zadowolonych klientów)</span>
+</div>
+</div>
+<div class="reviews-grid" id="reviewsGrid"></div>
+
+<div style="text-align:center; margin-top:3rem;" class="reveal">
+<a href="https://www.google.com/search?sca_esv=c0a979c20fc01ddf&hl=pl-PL&gl=pl&sxsrf=ANbL-n4_LaVsTXwjDCHUgL17PEaEsDSmOQ:1779702501005&q=BusBros+-+Przeprowadzki+%E2%80%A2+Czyszczenie+ci%C5%9Bnieniowe+%E2%80%A2+Transport+Opinie&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxIxNDc0Mja3sDQwNDcxNTc0NDY1MNvAyPiK0dOptNipKL9YQVchoKgqtaAovzwxpSo7U-FRwyIF56rK4qrkqtS8zFSF5Myjs4F0XmZ-eSpYMqQoMa-4IL-oRMG_IBMos4iVemYBADL89WuzAAAA&rldimm=17123789017457113506&tbm=lcl&sa=X&ved=2ahUKEwiwgoO7lNSUAxU6S_EDHTiIC58Q9fQKegQIORAG&biw=2003&bih=998&dpr=1.25#lkt=LocalPoiReviews" class="btn-primary" target="_blank" rel="noopener">
+<span>Zobacz więcej opinii na Google</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</a>
+</div>
+
+</div>
+</section>
+
+<div class="stats-band">
+<div class="stats-inner">
+<div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Zleceń rocznie</span></div>
+<div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Dni w tygodniu</span></div>
+<div class="stat-item"><span class="stat-num">5+</span><span class="stat-label">Lat na rynku</span></div>
+<div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Zadowolonych klientów</span></div>
+</div>
+</div>
+
+<section class="divisions" id="uslugi">
+<div class="divisions-inner">
+<div class="divisions-intro reveal">
+<div class="section-label" style="justify-content:center;">Co robimy</div>
+<h2 class="section-title" style="text-align:center;">Dwa działy. <em>Jedna firma.</em></h2>
+</div>
+<div class="division-wrap">
+
+<div class="division-block wash reveal">
+<div class="division-header">
+<div class="division-tag">Dział 01</div>
+<h3 class="division-heading">Mycie<br>Ciśnieniowe</h3>
+<p class="division-desc">Profesjonalne czyszczenie powierzchni zewnętrznych z użyciem sprzętu wysokociśnieniowego. Efekty, które mówią same za siebie.</p>
+<a href="mycie.html" class="btn-primary" style="font-size:0.78rem;padding:0.8rem 1.8rem;">
+<span>Zobacz więcej</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</a>
+</div>
+<div class="division-services">
+<a href="mycie.html" class="division-service-item">
+<img src="kostka.jpg" alt="Kostka brukowa" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Kostka brukowa</div><div class="div-svc-desc">Podjazdy, chodniki, place — pełne czyszczenie</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="mycie.html" class="division-service-item">
+<img src="dach.jpg" alt="Dachy" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Dachy</div><div class="div-svc-desc">Dachówka, blacha, papa — usuwanie zabrudzeń</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="mycie.html" class="division-service-item">
+<img src="elewacja.jpg" alt="Elewacje" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Elewacje</div><div class="div-svc-desc">Ściany, tynki, cegła — bez uszkodzeń powierzchni</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="mycie.html" class="division-service-item">
+<img src="tarasy.jpg" alt="Tarasy" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Tarasy</div><div class="div-svc-desc">Drewno, kompozyt, beton — przywracamy blask</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="mycie.html" class="division-service-item">
+<img src="podjazdy.jpg" alt="Podjazdy" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Podjazdy</div><div class="div-svc-desc">Silne zabrudzenia, plamy z oleju — kompleksowo</div></div>
+<div class="div-svc-arr"></div>
+</a>
+</div>
+<div class="division-footer">
+<a href="tel:+48577299970" class="btn-primary" style="font-size:0.76rem;padding:0.75rem 1.5rem;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.22 19.79 19.79 0 01.06 2.54 2 2 0 012.04.54h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.4a16 16 0 006.72 6.72l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+<span>Zadzwoń teraz</span>
+</a>
+</div>
+</div>
+
+<div class="division-block bus reveal">
+<div class="division-header" style="background:var(--navy-mid);">
+<div class="division-tag">Dział 02</div>
+<h3 class="division-heading">Usługi<br>Busowe</h3>
+<p class="division-desc">Transport, przeprowadzki i utylizacja na terenie całej Polski. Bezpieczne, punktualne i bez ukrytych kosztów.</p>
+<a href="bus.html" class="btn-primary" style="font-size:0.78rem;padding:0.8rem 1.8rem;">
+<span>Zobacz więcej</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</a>
+</div>
+<div class="division-services">
+<a href="bus.html" class="division-service-item">
+<img src="przeprowadzki.jpg" alt="Przeprowadzki" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Przeprowadzki</div><div class="div-svc-desc">Mieszkania, domy, biura — od A do Z</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="bus.html" class="division-service-item">
+<img src="transport.jpg" alt="Transport" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Transport mebli</div><div class="div-svc-desc">Szybki przewóz gabarytów i ładunków</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="bus.html" class="division-service-item">
+<img src="utylizacja.jpg" alt="Utylizacja" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Utylizacja</div><div class="div-svc-desc">Wywóz gabarytów, mebli, sprzętu AGD</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="bus.html" class="division-service-item">
+<img src="opr.jpg" alt="Opróżnianie" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Opróżnianie lokali</div><div class="div-svc-desc">Czyszczenie mieszkań, piwnic, strychów</div></div>
+<div class="div-svc-arr"></div>
+</a>
+<a href="bus.html" class="division-service-item">
+<img src="piwnica.jpg" alt="Opróżnianie piwnic" onerror="this.style.background='#1d3461';this.removeAttribute('src')">
+<div class="div-svc-text"><div class="div-svc-name">Opróżnianie piwnic</div><div class="div-svc-desc">Kompleksowe czyszczenie i wywóz rzeczy z piwnic</div></div>
+<div class="div-svc-arr"></div>
+</a>
+</div>
+<div class="division-footer" style="margin-top:auto;">
+<a href="tel:+48577299970" class="btn-primary" style="font-size:0.76rem;padding:0.75rem 1.5rem;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.22 19.79 19.79 0 01.06 2.54 2 2 0 012.04.54h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.4a16 16 0 006.72 6.72l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+<span>Zadzwoń teraz</span>
+</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="before-after" id="realizacje">
+<div class="ba-inner">
+<div class="ba-header reveal">
+<div class="section-label" style="justify-content:center;color:rgba(246,226,7,0.9);">Nasze realizacje</div>
+<h2 class="section-title">Przed <em>i po.</em></h2>
+<p style="color:rgba(255,255,255,0.5);font-size:0.9rem;margin-top:0.8rem;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.7;">Przeciągnij suwak i przekonaj się sam, jaką różnicę robimy.</p>
+</div>
+<div class="ba-slider-wrap reveal">
+<div id="baSlides"></div>
+<div class="ba-dots" id="baDots"></div>
+<div class="ba-nav">
+<button class="ba-nav-btn" id="baPrev" aria-label="Poprzedni"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+<button class="ba-nav-btn" id="baNext" aria-label="Następny"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="why" id="dlaczego-my">
+<div class="why-inner">
+<div class="why-grid">
+<div class="why-visual reveal-left">
+<img src="my.png" alt="BusBros ekipa" class="why-img" onerror="this.style.background='var(--navy-mid)'">
+<div class="why-badge"><span class="why-badge-num">5+</span><span class="why-badge-txt">Lat doświadczenia</span></div>
+</div>
+<div class="why-content reveal-right">
+<div>
+<div class="section-label" style="color:var(--yellow);">Dlaczego BusBros</div>
+<h2 class="section-title">Wybierz <em>pewność.</em><br>Wybierz nas.</h2>
+</div>
+<ul class="why-list">
+<li class="why-item"><div class="why-dot"></div><div><div class="why-title">Punktualność gwarantowana</div><div class="why-desc">Przyjeżdżamy na czas. Zawsze. Twój czas to nasz priorytet.</div></div></li>
+<li class="why-item"><div class="why-dot"></div><div><div class="why-title">Transparentne wyceny</div><div class="why-desc">Cena ustalona z góry, bez ukrytych kosztów. Zero niespodzianek.</div></div></li>
+<li class="why-item"><div class="why-dot"></div><div><div class="why-title">Ubezpieczeni pracownicy i ładunek</div><div class="why-desc">Twoje mienie jest chronione na każdym etapie realizacji zlecenia.</div></div></li>
+<li class="why-item"><div class="why-dot"></div><div><div class="why-title">Elastyczny grafik — 7 dni w tygodniu</div><div class="why-desc">Działamy w weekendy i święta. Dopasowujemy się do Twojego terminu.</div></div></li>
+</ul>
+<a href="#kontakt" class="btn-primary" style="align-self:flex-start;margin-top:0.5rem;">
+<span>Zamów teraz</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact-section" id="kontakt">
+<div class="contact-inner">
+<div class="contact-left reveal-left">
+<div>
+<div class="section-label">Napisz do nas</div>
+<h2 class="section-title" style="color:var(--white);">Zróbmy to <em>razem.</em></h2>
+</div>
+<p class="contact-left section-desc" style="color:rgba(255,255,255,0.5);font-size:0.93rem;line-height:1.8;">Bezpłatna wycena w ciągu 2 godzin. Zadzwoń, napisz lub wypełnij formularz — odpiszemy błyskawicznie.</p>
+<div class="contact-items">
+<a href="tel:+48577299970" class="contact-item">
+<div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.22 19.79 19.79 0 01.06 2.54 2 2 0 012.04.54h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.4a16 16 0 006.72 6.72l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+<div><span class="contact-label">Telefon</span><span class="contact-value">+48 577 299 970</span></div>
+</a>
+<a href="mailto:busbros.bk@gmail.com" class="contact-item">
+<div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+<div><span class="contact-label">E-mail</span><span class="contact-value">busbros.bk@gmail.com</span></div>
+</a>
+<div class="contact-item">
+<div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 10-16 0c0 3 2.7 6.9 8 11.7z"/></svg></div>
+<div><span class="contact-label">Obszar działania</span><span class="contact-value">Barlinek + 100 km</span></div>
+</div>
+</div>
+<div class="social-links">
+<a href="https://www.facebook.com/BusBrosBK" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+<a href="https://www.instagram.com/busbros_transport_czyszczenie" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+<a href="https://www.tiktok.com/@busbros_transport_mycie" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg></a>
+</div>
+</div>
+<div class="contact-form reveal-right">
+<div class="form-title">Bezpłatna wycena</div>
+<div class="form-row">
+<div class="form-group"><label class="form-label" for="fname">Imię i nazwisko</label><input class="form-input" type="text" id="fname" name="name" placeholder="Jan Kowalski" required></div>
+<div class="form-group"><label class="form-label" for="fphone">Telefon</label><input class="form-input" type="tel" id="fphone" name="phone" placeholder="+48 000 000 000" required></div>
+</div>
+<div class="form-group"><label class="form-label" for="fservice">Rodzaj usługi</label>
+<select class="form-select" id="fservice" name="service">
+<option value="">Wybierz usługę...</option>
+<option value="kostka">Mycie kostki brukowej</option>
+<option value="elewacja">Mycie elewacji</option>
+<option value="taras">Mycie tarasu / podjazdu</option>
+<option value="przeprowadzka">Przeprowadzka</option>
+<option value="transport">Transport</option>
+<option value="utylizacja">Utylizacja</option>
+<option value="oproznienie">Opróżnienie pomieszczenia</option>
+<option value="piwnice">Opróżnianie piwnic</option>
+<option value="inne">Inne</option>
+</select>
+</div>
+<div class="form-group"><label class="form-label" for="fmsg">Opis zlecenia</label><textarea class="form-textarea" id="fmsg" name="message" placeholder="Opisz czego potrzebujesz — im więcej szczegółów, tym dokładniejsza wycena..."></textarea></div>
+<button type="button" class="form-submit" id="formSubmit"><span>Wyślij zapytanie &rarr;</span></button>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-inner">
+<a href="#hero" aria-label="BusBros"><img src="logo.png" alt="BusBros" class="footer-logo" onerror="this.style.display='none'"></a>
+<div class="footer-links">
+<a href="#uslugi">Usługi</a>
+<a href="#realizacje">Realizacje</a>
+<a href="#dlaczego-my">O nas</a>
+<a href="#opinie">Opinie</a>
+<a href="pp.html">Polityka prywatności</a>
+<a href="df.html">Dane firmy</a>
+</div>
+<p class="footer-copy">&copy; 2026 BusBros. Strona stworzona przez <a href="https://str0nix.pl" target="_blank" rel="noopener">Str0nix.pl</a></p>
+</div>
+</footer>
+
+<script>
+const REVIEWS=[
+{name:"Marta",initial:"M",date:"Kwiecień 2026",text:"Korzystałam ostatnio z usług chłopaków i serio mogę polecić. Wszystko poszło sprawnie, bez żadnych problemów. Chłopaki ogarniali temat od początku do końca – szybkie pakowanie, bezpieczny transport i zero stresu.",service:"Przeprowadzka"},
+{name:"Katarzyna Mikulska",initial:"KM",date:"Kwiecień 2026",text:"Pełen profesjonalizm. Jesteśmy bardzo zadowoleni z umycia mocno ubrudzonej kostki brukowej. Serdecznie polecam!",service:"Mycie kostki"},
+{name:"Radosław Kordys",initial:"RK",date:"Kwiecień 2026",text:"ŚWIETNA EKIPA. WSZYSTKO ODBYŁO SIĘ ZGODNIE Z PLANEM. POLECAM Z CZYSTYM SUMIENIEM. RADEK.",service:"Transport"},
+{name:"Mateusz Tylka",initial:"MT",date:"Kwiecień 2026",text:"Chłopacy wpadli, zrobili porządek i w moment pogonili dwa transporty na drugie mieszkanie. Szybko, sprawnie i bez problemów. Polecam!",service:"Przeprowadzka"},
+{name:"Kamil Widurski",initial:"KW",date:"Kwiecień 2026",text:"Polecam współpracę. Usługa wykonana dokładnie tak, jak się umawialiśmy. Dobry kontakt i terminowość.",service:"Transport"}
+];
+
+const BA_PAIRS=[
+{before:"before.jpg",after:"after.jpg",label:"Realizacja 1"},
+{before:"before2.jpg",after:"after2.jpg",label:"Realizacja 2"},
+{before:"before3.jpg",after:"after3.jpg",label:"Realizacja 3"}
+];
+
+function buildReviews(){
+const grid=document.getElementById('reviewsGrid');
+REVIEWS.forEach(r=>{
+const stars='<span class="star">&#9733;</span>'.repeat(5);
+grid.innerHTML+=`<div class="review-card"><div class="review-meta"><div class="review-avatar">${r.initial}</div><div><div class="review-name">${r.name}</div><div class="review-date">${r.date} · ${r.service}</div></div></div><div class="review-stars">${stars}</div><p class="review-text">${r.text}</p><div class="review-source"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34A21.991 21.991 0 002 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg><span>Opinia z Google</span></div></div>`;
+});
+}
+
+let baCurrent=0;
+function buildBA(){
+const slides=document.getElementById('baSlides');
+const dots=document.getElementById('baDots');
+BA_PAIRS.forEach((pair,i)=>{
+const slide=document.createElement('div');
+slide.className='ba-slide'+(i===0?' active':'');
+slide.innerHTML=`<div class="ba-compare" data-idx="${i}"><div class="ba-img-wrap"><img src="${pair.after}" alt="Po" class="ba-img-after" onerror="this.style.background='#1d3461'"><div class="ba-img-before-wrap" style="clip-path:inset(0 50% 0 0)"><img src="${pair.before}" alt="Przed" class="ba-img-before" onerror="this.style.background='#2a3f6b'"></div><div class="ba-handle" style="left:50%"><div class="ba-handle-circle"><svg viewBox="0 0 24 24"><path d="M8 5l-5 7 5 7M16 5l5 7-5 7"/></svg></div></div><span class="ba-label ba-label-before">PRZED</span><span class="ba-label ba-label-after">PO</span></div></div>`;
+slides.appendChild(slide);
+const dot=document.createElement('div');
+dot.className='ba-dot'+(i===0?' active':'');
+dot.addEventListener('click',()=>goBA(i));
+dots.appendChild(dot);
+initBA(slide.querySelector('.ba-compare'));
+});
+document.getElementById('baPrev').addEventListener('click',()=>goBA((baCurrent-1+BA_PAIRS.length)%BA_PAIRS.length));
+document.getElementById('baNext').addEventListener('click',()=>goBA((baCurrent+1)%BA_PAIRS.length));
+}
+
+function goBA(idx){
+document.querySelectorAll('.ba-slide').forEach((s,i)=>{s.classList.toggle('active',i===idx);});
+document.querySelectorAll('.ba-dot').forEach((d,i)=>{d.classList.toggle('active',i===idx);});
+baCurrent=idx;
+}
+
+function initBA(el){
+const beforeWrap=el.querySelector('.ba-img-before-wrap');
+const handle=el.querySelector('.ba-handle');
+let dragging=false;
+function setPos(x){
+const rect=el.getBoundingClientRect();
+let pct=Math.max(0,Math.min(1,(x-rect.left)/rect.width));
+const pctPc=(pct*100).toFixed(2)+'%';
+handle.style.left=pctPc;
+beforeWrap.style.clipPath=`inset(0 ${(100-pct*100).toFixed(2)}% 0 0)`;
+}
+handle.addEventListener('mousedown',e=>{dragging=true;e.preventDefault();});
+window.addEventListener('mousemove',e=>{if(dragging)setPos(e.clientX);});
+window.addEventListener('mouseup',()=>{dragging=false;});
+el.addEventListener('touchstart',e=>{dragging=true;e.preventDefault();},{passive:false});
+window.addEventListener('touchmove',e=>{if(dragging)setPos(e.touches[0].clientX);},{passive:true});
+window.addEventListener('touchend',()=>{dragging=false;});
+}
+
+const nav=document.getElementById('mainNav');
+const stickyCta=document.getElementById('stickyCta');
+window.addEventListener('scroll',()=>{
+nav.classList.toggle('scrolled',window.scrollY>50);
+stickyCta.classList.toggle('visible',window.scrollY>400);
+},{passive:true});
+
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+function openMenu(){mobileMenu.classList.add('open');hamburger.classList.add('open');hamburger.setAttribute('aria-expanded',true);document.body.style.overflow='hidden';}
+function closeMenu(){mobileMenu.classList.remove('open');hamburger.classList.remove('open');hamburger.setAttribute('aria-expanded',false);document.body.style.overflow='';}
+hamburger.addEventListener('click',()=>mobileMenu.classList.contains('open')?closeMenu():openMenu());
+mobileMenu.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',closeMenu));
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach((entry,i)=>{
+if(entry.isIntersecting){entry.target.classList.add('active');observer.unobserve(entry.target);}
+});
+},{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach((el,i)=>{
+el.style.transitionDelay=(Math.floor(i%5)*0.09)+'s';
+observer.observe(el);
+});
+
+document.getElementById('formSubmit').addEventListener('click',function(){
+const name=document.getElementById('fname').value.trim();
+const phone=document.getElementById('fphone').value.trim();
+const service=document.getElementById('fservice').value;
+const msg=document.getElementById('fmsg').value.trim();
+if(!name||!phone){this.querySelector('span').textContent='Uzupełnij wymagane pola';setTimeout(()=>this.querySelector('span').textContent='Wyślij zapytanie →',2500);return;}
+const subject=encodeURIComponent('Zapytanie BusBros — '+(service||'ogólne'));
+const body=encodeURIComponent('Imię i nazwisko: '+name+'\nTelefon: '+phone+'\nUsługa: '+(service||'—')+'\n\n'+msg);
+window.location.href='mailto:busbros.bk@gmail.com?subject='+subject+'&body='+body;
+this.querySelector('span').textContent='Dziękujemy! ✓';
+setTimeout(()=>this.querySelector('span').textContent='Wyślij zapytanie →',3000);
+});
+
+buildReviews();
+buildBA();
+</script>
+</body>
+</html>
